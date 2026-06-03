@@ -1,0 +1,50 @@
+<mat-card class="Table-responsive">
+  <table *ngIf="stdArr.length >0 ;else NoStd"
+  class="table table-bordered" >
+    <thead>
+        <tr>
+            <th>SrNo</th>
+            <th>Full Name</th>
+            <th>Email</th>
+            <th>Contact</th>
+            <th>IsActive</th>
+            <th>Edit</th>
+            <th>Delete</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let std of stdArr; index as i ;trackBy : trackByStdId">
+            <td>{{i + 1}}</td>
+            <td>{{std.fname}} {{std.lname}}</td>
+            <td>{{std.email}}</td>
+            <td>{{std.contact}}</td>
+            <td>
+                <strong class="badge text-white p-2"[ngClass]="{
+                    'bg-success' : std.isActive,
+                    'bg-danger' :! std.isActive
+                }">
+                   {{std.isActive ? 'Yes' : 'No'}}
+                </strong>
+            </td>
+            <td>
+                <button (click)="onStdEdit(std)"
+                 mat-mini-fab color="primary">
+                    <mat-icon>edit</mat-icon>
+                </button>
+            </td>
+            <td>
+                <button (click)="onRemoveStd(std.id)"
+                mat-mini-fab color="warn">
+                    <mat-icon>delete</mat-icon>
+                </button>
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+  <ng-template #NoStd>
+    <p class="alert alert-info">
+        no Student data !!!
+    </p>
+  </ng-template>
+</mat-card>

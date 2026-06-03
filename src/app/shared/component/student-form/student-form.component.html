@@ -1,0 +1,68 @@
+
+
+<mat-card class="mb-5 mb-md-0">
+   <form #StdForm="ngForm" (ngSubmit)="onStdSubmit()">
+    <h2>
+         {{isInEditMode ? 'Update Student' : 'Add Student'}}
+    </h2>
+    <div class="from-group">
+        <label for="fname">Fname</label>
+        <input
+        name="fname"
+        required
+        ngModel
+         type="text" class="form-control">
+    </div>
+
+    <div class="from-group">
+        <label for="lname">Lname</label>
+        <input
+        name="lname"
+        required
+        ngModel
+         type="text" class="form-control">
+    </div>
+
+    <div class="from-group">
+        <label for="email">Email</label>
+        <input
+        name="email"
+        required
+        ngModel 
+        type="text" class="form-control">
+    </div>
+
+    <div class="from-group">
+        <label for="contact">Contact</label>
+        <input 
+        name="contact"
+        required
+        ngModel
+        type="text" class="form-control">
+    </div>
+    <div class="form-group">
+        <label for="isActive">Is Active</label>
+        <select name="isActive"
+        required
+        ngModel class="form-control">
+        <option value="true">Yes</option>
+        <option value="false">No</option>
+    </select>
+    </div>
+
+    <button 
+    *ngIf="!isInEditMode"
+    [disabled]="StdForm.invalid"
+    mat-raised-button color="primary" class="w-100">
+        Add Student 
+    </button>
+
+    <button 
+    (click)="OnUpdateStd()"
+    *ngIf="isInEditMode"
+    [disabled]="StdForm.invalid"
+    mat-raised-button color="primary" class="w-100">
+        Update Student 
+    </button>
+   </form>
+</mat-card>
